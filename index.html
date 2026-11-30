@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lipithara - Stories Without Borders</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background: #fffaf3;
+  color: #35251e;
+}
+
+header {
+  background: #a51f28;
+  color: white;
+  text-align: center;
+  padding: 25px;
+}
+
+header h1 {
+  font-size: 38px;
+  margin: 0;
+}
+
+nav {
+  background: #f4dfbd;
+  padding: 17px;
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: #8b2020;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.hero {
+  text-align: center;
+  padding: 65px 20px;
+  background: #fff0dc;
+}
+
+.hero h2 {
+  color: #a51f28;
+  font-size: 34px;
+}
+
+button {
+  background: #a51f28;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 13px 22px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+section {
+  max-width: 850px;
+  margin: auto;
+  padding: 30px 20px;
+}
+
+h2 {
+  color: #a51f28;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 13px;
+  margin: 9px 0;
+  border: 1px solid #d5c1aa;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+textarea {
+  min-height: 160px;
+}
+
+.story {
+  background: white;
+  padding: 20px;
+  margin: 15px 0;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px #ddd;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  background: #a51f28;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Lipithara</h1>
+  <p>Stories Without Borders</p>
+</header>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#stories">Read Stories</a>
+  <a href="#write">Write Stories</a>
+</nav>
+
+<div class="hero" id="home">
+  <h2>Every Story Deserves a Voice</h2>
+  <p>Read, write and share beautiful stories in different languages.</p>
+  <button onclick="document.getElementById('write').scrollIntoView()">
+    Start Writing
+  </button>
+</div>
+
+<section id="stories">
+  <h2>Explore Stories</h2>
+  <div id="storyList">
+    <p>Be the first to publish a story!</p>
+  </div>
+</section>
+
+<section id="write">
+  <h2>Write Your Story</h2>
+
+  <input id="author" placeholder="Your name">
+
+  <input id="storyTitle" placeholder="Story title">
+
+  <select id="language">
+    <option value="Kannada">Kannada</option>
+    <option value="English">English</option>
+    <option value="Hindi">Hindi</option>
+    <option value="Tamil">Tamil</option>
+    <option value="Telugu">Telugu</option>
+    <option value="Malayalam">Malayalam</option>
+  </select>
+
+  <textarea id="content" placeholder="Write your beautiful story here..."></textarea>
+
+  <button onclick="publishStory()">Publish Story</button>
+</section>
+
+<footer>
+  <p>© 2026 Lipithara</p>
+  <p>Where Every Language Has a Story</p>
+</footer>
+
+<script>
+function publishStory() {
+  const author = document.getElementById("author").value.trim();
+  const title = document.getElementById("storyTitle").value.trim();
+  const language = document.getElementById("language").value;
+  const content = document.getElementById("content").value.trim();
+
+  if (!author || !title || !content) {
+    alert("Please fill in all fields!");
+    return;
+  }
+
+  const stories = document.getElementById("storyList");
+
+  if (stories.querySelector("p")) {
+    stories.innerHTML = "";
+  }
+
+  const story = document.createElement("div");
+  story.className = "story";
+
+  const heading = document.createElement("h3");
+  heading.textContent = title;
+
+  const details = document.createElement("small");
+  details.textContent = "By " + author + " | " + language;
+
+  const paragraph = document.createElement("p");
+  paragraph.textContent = content;
+
+  story.appendChild(heading);
+  story.appendChild(details);
+  story.appendChild(paragraph);
+
+  stories.prepend(story);
+
+  document.getElementById("author").value = "";
+  document.getElementById("storyTitle").value = "";
+  document.getElementById("content").value = "";
+
+  alert("Your story has been published!");
+}
+</script>
+
+</body>
+</html>
