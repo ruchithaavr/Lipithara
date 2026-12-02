@@ -1,208 +1,1067 @@
 
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lipithara - Stories Without Borders</title>
+<meta name="description" content="Lipithara - A home for stories, readers and writers across languages.">
+<title>Lipithara | Stories Without Borders</title>
 
 <style>
-* {
-  box-sizing: border-box;
+:root {
+  --wine: #70232f;
+  --burgundy: #8c2939;
+  --deep: #421720;
+  --cream: #fffaf2;
+  --paper: #f5eddf;
+  --gold: #c49a59;
+  --ink: #34252a;
+  --muted: #82747a;
+  --white: #ffffff;
 }
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  font-family: Georgia, serif;
-  background: #fffaf3;
-  color: #35251e;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: Georgia, "Noto Serif", serif;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+button { cursor: pointer; }
+
+.topline {
+  height: 5px;
+  background: linear-gradient(90deg, var(--deep), var(--gold), var(--burgundy));
 }
 
 header {
-  background: #a51f28;
+  background: var(--cream);
+  border-bottom: 1px solid #e9dfd1;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.navbar {
+  max-width: 1180px;
+  margin: auto;
+  padding: 17px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  color: var(--wine);
+}
+
+.brand-mark {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  font-size: 25px;
+}
+
+.brand-name {
+  font-size: 27px;
+  font-weight: bold;
+  letter-spacing: .5px;
+}
+
+.brand-tag {
+  display: block;
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+.nav-links a {
+  color: #514149;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+}
+
+.nav-links a:hover { color: var(--burgundy); }
+
+.nav-button, .primary-btn {
+  background: var(--wine);
+  color: white !important;
+  border: none;
+  border-radius: 4px;
+  padding: 12px 20px;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  display: inline-block;
+}
+
+.nav-button:hover, .primary-btn:hover {
+  background: var(--deep);
+}
+
+.menu-toggle {
+  display: none;
+  border: 1px solid #ddcdbb;
+  color: var(--wine);
+  background: transparent;
+  padding: 8px 12px;
+  border-radius: 4px;
+}
+
+.hero {
+  background:
+    radial-gradient(ellipse at 85% 15%, #9b4350 0%, transparent 37%),
+    linear-gradient(120deg, #421720, #70232f 65%, #8b3944);
   color: white;
-  text-align: center;
-  padding: 25px;
+  overflow: hidden;
 }
 
-header h1 {
-  font-size: 38px;
-  margin: 0;
+.hero-inner {
+  max-width: 1180px;
+  min-height: 510px;
+  margin: auto;
+  padding: 75px 35px;
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  align-items: center;
+  gap: 45px;
 }
 
-nav {
-  background: #f4dfbd;
-  padding: 17px;
+.eyebrow {
+  font-family: Arial, sans-serif;
+  color: #e8c993;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 6vw, 68px);
+  line-height: 1.12;
+  font-weight: normal;
+  margin: 20px 0;
+}
+
+.hero h1 span { color: #e9c990; }
+
+.hero-copy {
+  font-family: Arial, sans-serif;
+  color: #f0dfe0;
+  font-size: 15px;
+  line-height: 1.9;
+  max-width: 510px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 13px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.hero .primary-btn {
+  background: #e8c58e;
+  color: var(--deep) !important;
+  padding: 15px 24px;
+}
+
+.secondary-btn {
+  color: white;
+  border: 1px solid #e8c58e;
+  padding: 14px 23px;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  border-radius: 4px;
+}
+
+.hero-art {
   display: flex;
   justify-content: center;
+  align-items: center;
+}
+
+.book-frame {
+  width: 245px;
+  height: 330px;
+  border: 1px solid #d8b879;
+  padding: 13px;
+  transform: rotate(4deg);
+  box-shadow: 18px 20px 45px #250c1280;
+}
+
+.book-cover {
+  height: 100%;
+  background: linear-gradient(150deg, #f5dfb9, #d5b27c);
+  color: var(--deep);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 22px;
+  border: 1px solid #9e7847;
+}
+
+.book-cover .ornament {
+  font-size: 45px;
+  color: var(--wine);
+  margin-bottom: 20px;
+}
+
+.book-cover strong {
+  font-size: 31px;
+  letter-spacing: 2px;
+}
+
+.book-cover small {
+  font-family: Arial, sans-serif;
+  letter-spacing: 3px;
+  font-size: 9px;
+  margin-top: 15px;
+}
+
+.stats {
+  background: var(--paper);
+  padding: 22px;
+}
+
+.stats-inner {
+  max-width: 900px;
+  margin: auto;
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.stat strong {
+  color: var(--wine);
+  display: block;
+  font-size: 20px;
+}
+
+.stat span {
+  font: 11px Arial, sans-serif;
+  color: var(--muted);
+}
+
+.section {
+  max-width: 1180px;
+  margin: auto;
+  padding: 75px 25px;
+}
+
+.section-heading { text-align: center; margin-bottom: 38px; }
+
+.section-heading .eyebrow { color: var(--gold); }
+
+.section-heading h2 {
+  color: var(--wine);
+  font-size: 35px;
+  font-weight: normal;
+  margin: 12px 0;
+}
+
+.section-heading p {
+  font: 14px/1.8 Arial, sans-serif;
+  color: var(--muted);
+}
+
+.search-row {
+  max-width: 620px;
+  margin: 0 auto 30px;
+  display: flex;
+  gap: 8px;
+}
+
+.search-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #e0d4c4;
+  background: white;
+  border-radius: 4px;
+}
+
+.search-row button {
+  background: var(--wine);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 0 20px;
+}
+
+.filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 32px;
+}
+
+.filter-btn {
+  padding: 9px 16px;
+  background: transparent;
+  border: 1px solid #dfd1c0;
+  border-radius: 25px;
+  color: #66535a;
+  font: 12px Arial, sans-serif;
+}
+
+.filter-btn.active, .filter-btn:hover {
+  background: var(--wine);
+  border-color: var(--wine);
+  color: white;
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 23px;
+}
+
+.story-card {
+  background: white;
+  border: 1px solid #eee4d8;
+  border-radius: 5px;
+  overflow: hidden;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.story-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px #46232a12;
+}
+
+.story-art {
+  height: 165px;
+  display: grid;
+  place-items: center;
+  font-size: 55px;
+  background: linear-gradient(140deg, #ead5bd, #b87873);
+}
+
+.story-card:nth-child(3n+2) .story-art {
+  background: linear-gradient(140deg, #d6c6ad, #8b626a);
+}
+
+.story-card:nth-child(3n+3) .story-art {
+  background: linear-gradient(140deg, #e7d8b7, #9c8865);
+}
+
+.story-info { padding: 20px; }
+
+.story-category {
+  color: var(--burgundy);
+  text-transform: uppercase;
+  font: 10px Arial, sans-serif;
+  letter-spacing: 1.5px;
+}
+
+.story-info h3 {
+  font-size: 21px;
+  color: var(--deep);
+  font-weight: normal;
+  margin: 10px 0;
+}
+
+.story-info p {
+  color: var(--muted);
+  font: 13px/1.7 Arial, sans-serif;
+}
+
+.story-meta {
+  border-top: 1px solid #f0e9e1;
+  padding-top: 13px;
+  display: flex;
+  justify-content: space-between;
+  color: #897b7c;
+  font: 11px Arial, sans-serif;
+}
+
+.read-btn {
+  background: transparent;
+  color: var(--wine);
+  border: none;
+  padding: 0;
+  font-weight: bold;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--muted);
+  padding: 35px;
+  grid-column: 1/-1;
+}
+
+.languages {
+  background: var(--paper);
+}
+
+.language-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 13px;
+}
+
+.language-card {
+  background: var(--cream);
+  padding: 22px 8px;
+  text-align: center;
+  border: 1px solid #e8ddce;
+  border-radius: 5px;
+}
+
+.language-card strong {
+  display: block;
+  font-size: 22px;
+  color: var(--wine);
+}
+
+.language-card span {
+  display: block;
+  font: 12px Arial, sans-serif;
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.write-section {
+  background: var(--deep);
+  color: white;
+  padding: 65px 25px;
+  text-align: center;
+}
+
+.write-section h2 {
+  font-size: 36px;
+  font-weight: normal;
+  margin: 12px 0;
+}
+
+.write-section p {
+  font: 14px/1.8 Arial, sans-serif;
+  color: #e7cfd0;
+  max-width: 560px;
+  margin: 0 auto 25px;
+}
+
+.write-section .primary-btn {
+  background: #e8c58e;
+  color: var(--deep) !important;
+}
+
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+  align-items: center;
+}
+
+.about-art {
+  min-height: 280px;
+  background: linear-gradient(145deg, #f0dfc6, #d7bda1);
+  display: grid;
+  place-items: center;
+  color: var(--wine);
+  font-size: 100px;
+  border: 1px solid #d7c1a4;
+}
+
+.about h2 {
+  font-size: 35px;
+  color: var(--wine);
+  font-weight: normal;
+}
+
+.about p {
+  color: var(--muted);
+  font: 14px/1.9 Arial, sans-serif;
+}
+
+footer {
+  background: #2d1119;
+  color: white;
+  padding: 40px 25px 20px;
+}
+
+.footer-inner {
+  max-width: 1180px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
   gap: 25px;
   flex-wrap: wrap;
 }
 
-nav a {
-  color: #8b2020;
-  text-decoration: none;
-  font-weight: bold;
+footer .brand { color: #f1d6a8; }
+
+footer p, footer a {
+  color: #d2bdc0;
+  font: 12px/1.8 Arial, sans-serif;
 }
 
-.hero {
+.footer-bottom {
+  max-width: 1180px;
+  margin: 25px auto 0;
+  padding-top: 18px;
+  border-top: 1px solid #54313a;
+  font: 11px Arial, sans-serif;
+  color: #b99fa5;
   text-align: center;
-  padding: 65px 20px;
-  background: #fff0dc;
 }
 
-.hero h2 {
-  color: #a51f28;
-  font-size: 34px;
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: #18090dcc;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
 }
 
-button {
-  background: #a51f28;
-  color: white;
-  border: none;
-  border-radius: 7px;
-  padding: 13px 22px;
-  cursor: pointer;
-  font-size: 15px;
-}
+.modal.open { display: flex; }
 
-section {
-  max-width: 850px;
-  margin: auto;
-  padding: 30px 20px;
-}
-
-h2 {
-  color: #a51f28;
-}
-
-input, textarea, select {
-  width: 100%;
-  padding: 13px;
-  margin: 9px 0;
-  border: 1px solid #d5c1aa;
+.modal-content {
+  width: min(600px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  background: var(--cream);
+  padding: 28px;
   border-radius: 6px;
-  font-size: 15px;
+  position: relative;
 }
 
-textarea {
-  min-height: 160px;
+.modal-content h2 {
+  color: var(--wine);
+  font-weight: normal;
 }
 
-.story {
+.close {
+  position: absolute;
+  right: 15px;
+  top: 12px;
+  background: transparent;
+  border: none;
+  font-size: 25px;
+  color: var(--wine);
+}
+
+.form-group { margin: 15px 0; }
+
+.form-group label {
+  display: block;
+  font: 12px Arial, sans-serif;
+  margin-bottom: 7px;
+  color: var(--wine);
+}
+
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddcdbb;
   background: white;
-  padding: 20px;
-  margin: 15px 0;
-  border-radius: 10px;
-  box-shadow: 0 2px 8px #ddd;
-  overflow-wrap: anywhere;
+  border-radius: 4px;
 }
 
-footer {
-  background: #a51f28;
-  color: white;
-  text-align: center;
-  padding: 20px;
+.form-group textarea { min-height: 180px; resize: vertical; }
+
+@media(max-width:800px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    right: 0;
+    background: var(--cream);
+    padding: 22px;
+    flex-direction: column;
+    align-items: stretch;
+    border-bottom: 1px solid #e9dfd1;
+  }
+  .nav-links.show { display: flex; }
+  .menu-toggle { display: block; }
+  .hero-inner { grid-template-columns: 1fr; text-align: center; padding: 55px 22px; }
+  .hero-copy { margin: auto; }
+  .hero-actions { justify-content: center; }
+  .hero-art { margin: 15px 0; }
+  .story-grid { grid-template-columns: repeat(2, 1fr); }
+  .language-grid { grid-template-columns: repeat(3, 1fr); }
+  .about { grid-template-columns: 1fr; }
+}
+
+@media(max-width:520px) {
+  .story-grid { grid-template-columns: 1fr; }
+  .section { padding: 55px 18px; }
+  .section-heading h2 { font-size: 29px; }
+  .brand-name { font-size: 23px; }
+  .book-frame { width: 205px; height: 275px; }
+  .stats-inner { gap: 22px; }
+  .search-row { flex-direction: column; }
+  .search-row button { padding: 12px; }
+  .language-grid { grid-template-columns: repeat(2, 1fr); }
 }
 </style>
 </head>
 
 <body>
 
+<div class="topline"></div>
+
 <header>
-  <h1>Lipithara</h1>
-  <p>Stories Without Borders</p>
+  <div class="navbar">
+    <a class="brand" href="#home">
+      <span class="brand-mark">✦</span>
+      <span>
+        <span class="brand-name">Lipithara</span>
+        <span class="brand-tag">Stories Without Borders</span>
+      </span>
+    </a>
+
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" onclick="closeMenu()">Home</a>
+      <a href="#discover" onclick="closeMenu()">Discover</a>
+      <a href="#languages" onclick="closeMenu()">Languages</a>
+      <a href="#about" onclick="closeMenu()">About</a>
+      <a href="#write" class="nav-button" onclick="closeMenu()">Start Writing</a>
+    </nav>
+  </div>
 </header>
 
-<nav>
-  <a href="#home">Home</a>
-  <a href="#stories">Read Stories</a>
-  <a href="#write">Write Stories</a>
-</nav>
+<main>
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">A world of imagination</div>
+      <h1>Every story has a soul.<br><span>Every voice matters.</span></h1>
+      <p class="hero-copy">
+        Discover beautiful stories, explore different cultures and
+        share your imagination with readers across languages.
+        Your next favourite story begins here.
+      </p>
+      <div class="hero-actions">
+        <a href="#discover" class="primary-btn">Explore Stories →</a>
+        <a href="#write" class="secondary-btn">Become a Writer</a>
+      </div>
+    </div>
 
-<div class="hero" id="home">
-  <h2>Every Story Deserves a Voice</h2>
-  <p>Read, write and share beautiful stories in different languages.</p>
-  <button onclick="document.getElementById('write').scrollIntoView()">
-    Start Writing
-  </button>
-</div>
-
-<section id="stories">
-  <h2>Explore Stories</h2>
-  <div id="storyList">
-    <p>Be the first to publish a story!</p>
+    <div class="hero-art">
+      <div class="book-frame">
+        <div class="book-cover">
+          <div class="ornament">✧</div>
+          <strong>LIPITHARA</strong>
+          <small>THE HOME OF STORIES</small>
+          <div class="ornament">❧</div>
+          <small>READ · WRITE · INSPIRE</small>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
-<section id="write">
-  <h2>Write Your Story</h2>
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat"><strong>Many Voices</strong><span>One storytelling home</span></div>
+    <div class="stat"><strong>Many Languages</strong><span>Stories across cultures</span></div>
+    <div class="stat"><strong>Unlimited Ideas</strong><span>Imagination without borders</span></div>
+  </div>
+</div>
 
-  <input id="author" placeholder="Your name">
+<section class="section" id="discover">
+  <div class="section-heading">
+    <div class="eyebrow">Find your next read</div>
+    <h2>Discover Stories</h2>
+    <p>Explore imagination, mystery, romance and adventures.</p>
+  </div>
 
-  <input id="storyTitle" placeholder="Story title">
+  <div class="search-row">
+    <input type="search" id="searchInput" placeholder="Search stories or authors..." oninput="renderStories()">
+    <button onclick="renderStories()">Search</button>
+  </div>
 
-  <select id="language">
-    <option value="Kannada">Kannada</option>
-    <option value="English">English</option>
-    <option value="Hindi">Hindi</option>
-    <option value="Tamil">Tamil</option>
-    <option value="Telugu">Telugu</option>
-    <option value="Malayalam">Malayalam</option>
-  </select>
+  <div class="filters">
+    <button class="filter-btn active" onclick="setFilter('All',this)">All Stories</button>
+    <button class="filter-btn" onclick="setFilter('Mystery',this)">Mystery</button>
+    <button class="filter-btn" onclick="setFilter('Romance',this)">Romance</button>
+    <button class="filter-btn" onclick="setFilter('Thriller',this)">Thriller</button>
+    <button class="filter-btn" onclick="setFilter('Fantasy',this)">Fantasy</button>
+    <button class="filter-btn" onclick="setFilter('Other',this)">Other</button>
+  </div>
 
-  <textarea id="content" placeholder="Write your beautiful story here..."></textarea>
-
-  <button onclick="publishStory()">Publish Story</button>
+  <div class="story-grid" id="storyGrid"></div>
 </section>
 
+<section class="languages" id="languages">
+  <div class="section">
+    <div class="section-heading">
+      <div class="eyebrow">Many languages, one community</div>
+      <h2>Stories Have No Language Barriers</h2>
+      <p>Celebrate the beauty of storytelling in your favourite language.</p>
+    </div>
+
+    <div class="language-grid">
+      <div class="language-card"><strong>ಕ</strong><span>Kannada</span></div>
+      <div class="language-card"><strong>A</strong><span>English</span></div>
+      <div class="language-card"><strong>अ</strong><span>Hindi</span></div>
+      <div class="language-card"><strong>த</strong><span>Tamil</span></div>
+      <div class="language-card"><strong>తె</strong><span>Telugu</span></div>
+      <div class="language-card"><strong>മ</strong><span>Malayalam</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="write-section" id="write">
+  <div class="eyebrow">Your imagination belongs here</div>
+  <h2>Have a Story to Tell?</h2>
+  <p>Every great writer begins with one idea. Give your imagination
+     a home and share your words with the world.</p>
+  <button class="primary-btn" onclick="openWriter()">Write Your Story ✍</button>
+</section>
+
+<section class="section" id="about">
+  <div class="about">
+    <div class="about-art">✧</div>
+    <div>
+      <div class="eyebrow">Our little universe</div>
+      <h2>Welcome to Lipithara</h2>
+      <p>
+        Lipithara is imagined as a home for readers and writers.
+        We believe every language carries stories, emotions,
+        traditions and dreams worth sharing.
+      </p>
+      <p>
+        Our vision is to connect storytellers across languages
+        and create a welcoming space where imagination has no borders.
+      </p>
+      <a class="primary-btn" href="#discover">Explore the World of Stories</a>
+    </div>
+  </div>
+</section>
+</main>
+
 <footer>
-  <p>© 2026 Lipithara</p>
-  <p>Where Every Language Has a Story</p>
+  <div class="footer-inner">
+    <div>
+      <a class="brand" href="#home">
+        <span class="brand-mark">✦</span>
+        <span class="brand-name">Lipithara</span>
+      </a>
+      <p>Stories Without Borders.<br>A home for every voice.</p>
+    </div>
+    <div>
+      <strong>Explore</strong>
+      <p><a href="#discover">Discover Stories</a></p>
+      <p><a href="#languages">Languages</a></p>
+      <p><a href="#write">Write a Story</a></p>
+    </div>
+    <div>
+      <strong>Our Vision</strong>
+      <p><a href="#about">About Lipithara</a></p>
+      <p>Read. Write. Inspire.</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 Lipithara. Stories Without Borders.
+  </div>
 </footer>
 
-<script>
-function publishStory() {
-  const author = document.getElementById("author").value.trim();
-  const title = document.getElementById("storyTitle").value.trim();
-  const language = document.getElementById("language").value;
-  const content = document.getElementById("content").value.trim();
+<div class="modal" id="writerModal" onclick="outsideClose(event)">
+  <div class="modal-content">
+    <button class="close" onclick="closeWriter()">×</button>
+    <h2>Write Your Story</h2>
+    <p style="font:13px Arial;color:#82747a">
+      Share your imagination with the Lipithara community.
+    </p>
 
-  if (!author || !title || !content) {
-    alert("Please fill in all fields!");
+    <form id="storyForm">
+      <div class="form-group">
+        <label for="author">Author Name</label>
+        <input id="author" required maxlength="60" placeholder="Enter your name">
+      </div>
+
+      <div class="form-group">
+        <label for="storyTitle">Story Title</label>
+        <input id="storyTitle" required maxlength="100" placeholder="Give your story a title">
+      </div>
+
+      <div class="form-group">
+        <label for="category">Category</label>
+        <select id="category">
+          <option>Mystery</option>
+          <option>Romance</option>
+          <option>Thriller</option>
+          <option>Fantasy</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="storyLanguage">Language</label>
+        <select id="storyLanguage">
+          <option>Kannada</option>
+          <option>English</option>
+          <option>Hindi</option>
+          <option>Tamil</option>
+          <option>Telugu</option>
+          <option>Malayalam</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="storyContent">Your Story</label>
+        <textarea id="storyContent" required maxlength="20000" placeholder="Once upon a time..."></textarea>
+      </div>
+
+      <button class="primary-btn" type="submit">Publish Story</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="readModal" onclick="outsideReadClose(event)">
+  <div class="modal-content">
+    <button class="close" onclick="closeRead()">×</button>
+    <div class="story-category" id="readCategory"></div>
+    <h2 id="readTitle"></h2>
+    <p style="font:12px Arial;color:#82747a" id="readMeta"></p>
+    <div id="readContent" style="white-space:pre-wrap;line-height:1.9;font-size:16px"></div>
+  </div>
+</div>
+
+<script>
+const sampleStories = [
+  {
+    id:"sample1",
+    title:"The Silent Secret",
+    author:"Lipithara Editors",
+    category:"Mystery",
+    language:"English",
+    content:"Some secrets remain hidden for years. A forgotten letter, an empty house and a mysterious visitor begin a journey towards the truth. Every clue reveals another question. And sometimes, the truth is closer than we imagine.",
+    symbol:"❧"
+  },
+  {
+    id:"sample2",
+    title:"A Letter of Love",
+    author:"Lipithara Editors",
+    category:"Romance",
+    language:"English",
+    content:"She found a letter between the pages of an old book. It had no address, no signature, only a promise. As she read the words, she discovered a beautiful story of love, patience and hope.",
+    symbol:"♡"
+  },
+  {
+    id:"sample3",
+    title:"The Last Footstep",
+    author:"Lipithara Editors",
+    category:"Thriller",
+    language:"English",
+    content:"The village became silent after midnight. A strange sound came from the forest. One person decided to discover the mystery, unaware of what waited beyond the trees.",
+    symbol:"✦"
+  },
+  {
+    id:"sample4",
+    title:"The Dream Garden",
+    author:"Lipithara Editors",
+    category:"Fantasy",
+    language:"English",
+    content:"Behind an ancient gate was a garden where every flower carried a dream. A young traveller entered the garden and discovered that one forgotten dream could change the world.",
+    symbol:"❀"
+  }
+];
+
+function getSavedStories() {
+  try {
+    return JSON.parse(localStorage.getItem("lipitharaStories") || "[]");
+  } catch(error) {
+    return [];
+  }
+}
+
+let currentFilter = "All";
+
+function allStories() {
+  return [...getSavedStories(), ...sampleStories];
+}
+
+function renderStories() {
+  const grid = document.getElementById("storyGrid");
+  const search = document.getElementById("searchInput").value.toLowerCase().trim();
+
+  const stories = allStories().filter(story => {
+    const matchesCategory = currentFilter === "All" ||
+      story.category === currentFilter;
+    const matchesSearch = (story.title + " " + story.author + " " +
+      story.language).toLowerCase().includes(search);
+    return matchesCategory && matchesSearch;
+  });
+
+  grid.innerHTML = "";
+
+  if (stories.length === 0) {
+    grid.innerHTML = '<div class="empty-state">No stories found. Try another search!</div>';
     return;
   }
 
-  const stories = document.getElementById("storyList");
+  stories.forEach(story => {
+    const card = document.createElement("article");
+    card.className = "story-card";
 
-  if (stories.querySelector("p")) {
-    stories.innerHTML = "";
+    const art = document.createElement("div");
+    art.className = "story-art";
+    art.textContent = story.symbol || "✧";
+
+    const info = document.createElement("div");
+    info.className = "story-info";
+
+    const category = document.createElement("div");
+    category.className = "story-category";
+    category.textContent = story.category + " · " + story.language;
+
+    const title = document.createElement("h3");
+    title.textContent = story.title;
+
+    const description = document.createElement("p");
+    description.textContent = story.content.slice(0,110) +
+      (story.content.length > 110 ? "..." : "");
+
+    const meta = document.createElement("div");
+    meta.className = "story-meta";
+
+    const author = document.createElement("span");
+    author.textContent = "By " + story.author;
+
+    const read = document.createElement("button");
+    read.className = "read-btn";
+    read.textContent = "Read →";
+    read.addEventListener("click", () => openRead(story.id));
+
+    meta.append(author, read);
+    info.append(category, title, description, meta);
+    card.append(art, info);
+    grid.appendChild(card);
+  });
+}
+
+function setFilter(category, button) {
+  currentFilter = category;
+  document.querySelectorAll(".filter-btn").forEach(btn =>
+    btn.classList.remove("active")
+  );
+  button.classList.add("active");
+  renderStories();
+}
+
+function openRead(id) {
+  const story = allStories().find(item => item.id === id);
+  if (!story) return;
+
+  document.getElementById("readCategory").textContent =
+    story.category + " · " + story.language;
+  document.getElementById("readTitle").textContent = story.title;
+  document.getElementById("readMeta").textContent =
+    "Written by " + story.author;
+  document.getElementById("readContent").textContent = story.content;
+  document.getElementById("readModal").classList.add("open");
+}
+
+function closeRead() {
+  document.getElementById("readModal").classList.remove("open");
+}
+
+function outsideReadClose(event) {
+  if (event.target.id === "readModal") closeRead();
+}
+
+function openWriter() {
+  document.getElementById("writerModal").classList.add("open");
+}
+
+function closeWriter() {
+  document.getElementById("writerModal").classList.remove("open");
+}
+
+function outsideClose(event) {
+  if (event.target.id === "writerModal") closeWriter();
+}
+
+document.getElementById("storyForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const story = {
+    id: "user-" + Date.now(),
+    author: document.getElementById("author").value.trim(),
+    title: document.getElementById("storyTitle").value.trim(),
+    category: document.getElementById("category").value,
+    language: document.getElementById("storyLanguage").value,
+    content: document.getElementById("storyContent").value.trim(),
+    symbol: "✧"
+  };
+
+  if (!story.author || !story.title || !story.content) {
+    alert("Please complete all required fields.");
+    return;
   }
 
-  const story = document.createElement("div");
-  story.className = "story";
+  try {
+    const saved = getSavedStories();
+    saved.unshift(story);
+    localStorage.setItem("lipitharaStories", JSON.stringify(saved));
 
-  const heading = document.createElement("h3");
-  heading.textContent = title;
+    this.reset();
+    closeWriter();
+    currentFilter = "All";
+    document.querySelectorAll(".filter-btn").forEach(btn =>
+      btn.classList.toggle("active", btn.textContent === "All Stories")
+    );
+    document.getElementById("searchInput").value = "";
+    renderStories();
+    document.getElementById("discover").scrollIntoView();
+    alert("Your story has been added to this browser!");
+  } catch(error) {
+    alert("Unable to save. Your browser storage may be full.");
+  }
+});
 
-  const details = document.createElement("small");
-  details.textContent = "By " + author + " | " + language;
-
-  const paragraph = document.createElement("p");
-  paragraph.textContent = content;
-
-  story.appendChild(heading);
-  story.appendChild(details);
-  story.appendChild(paragraph);
-
-  stories.prepend(story);
-
-  document.getElementById("author").value = "";
-  document.getElementById("storyTitle").value = "";
-  document.getElementById("content").value = "";
-
-  alert("Your story has been published!");
+function toggleMenu() {
+  document.getElementById("navLinks").classList.toggle("show");
 }
+
+function closeMenu() {
+  document.getElementById("navLinks").classList.remove("show");
+}
+
+renderStories();
 </script>
 
 </body>
