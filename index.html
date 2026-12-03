@@ -1062,5 +1062,28 @@ function closeMenu() {
 renderStories();
 </script>
 
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyCEyDf-cB7d_ouovMw_r3YUm_UijL-D9OA",
+  authDomain: "lipithara.firebaseapp.com",
+  projectId: "lipithara",
+  storageBucket: "lipithara.firebasestorage.app",
+  messagingSenderId: "1014758749433",
+  appId: "1:1014758749433:web:b5957dc039dcc09637de28",
+  measurementId: "G-GTTCB5YQL4"
+};
+  const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+window.lipitharaAuth = auth;
+window.lipitharaDB = db;
+
+console.log("Lipithara Firebase connected!");
+</script>
 </body>
 </html>
