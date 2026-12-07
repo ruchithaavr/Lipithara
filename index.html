@@ -3,312 +3,658 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Lipithara - A home for stories, readers and writers across languages.">
 <title>Lipithara | Stories Without Borders</title>
 <style>
 :root{--wine:#70232f;--burgundy:#8c2939;--deep:#421720;--cream:#fffaf2;--paper:#f5eddf;--gold:#c49a59;--ink:#34252a;--muted:#82747a}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,"Noto Serif",serif}
-button,input,textarea,select{font:inherit}button{cursor:pointer}.topline{height:5px;background:linear-gradient(90deg,var(--deep),var(--gold),var(--burgundy))}
-header{background:var(--cream);border-bottom:1px solid #e9dfd1;position:sticky;top:0;z-index:10}.navbar{max-width:1180px;margin:auto;padding:17px 25px;display:flex;justify-content:space-between;align-items:center;gap:20px}
-.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--wine)}.brand-mark{width:43px;height:43px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;font-size:25px}.brand-name{font-size:27px;font-weight:bold;letter-spacing:.5px}.brand-tag{display:block;font:9px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:3px}
-.nav-links{display:flex;gap:20px;align-items:center}.nav-links a{color:#514149;text-decoration:none;font:13px Arial,sans-serif}.nav-links a:hover{color:var(--burgundy)}
-.nav-button,.primary-btn{background:var(--wine);color:white!important;border:0;border-radius:4px;padding:12px 20px;text-decoration:none;font:13px Arial,sans-serif;display:inline-block}.nav-button:hover,.primary-btn:hover{background:var(--deep)}
-.menu-toggle{display:none;border:1px solid #ddcdbb;color:var(--wine);background:transparent;padding:8px 12px;border-radius:4px}
-.hero{background:radial-gradient(ellipse at 85% 15%,#9b4350 0%,transparent 37%),linear-gradient(120deg,#421720,#70232f 65%,#8b3944);color:white;overflow:hidden}
-.hero-inner{max-width:1180px;min-height:510px;margin:auto;padding:75px 35px;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:45px}
-.eyebrow{font:11px Arial,sans-serif;color:#e8c993;letter-spacing:3px;text-transform:uppercase}.hero h1{font-size:clamp(42px,6vw,68px);line-height:1.12;font-weight:normal;margin:20px 0}.hero h1 span{color:#e9c990}
-.hero-copy{font:15px/1.9 Arial,sans-serif;color:#f0dfe0;max-width:510px}.hero-actions{display:flex;gap:13px;margin-top:30px;flex-wrap:wrap}.hero .primary-btn{background:#e8c58e;color:var(--deep)!important;padding:15px 24px}
-.secondary-btn{color:white;border:1px solid #e8c58e;padding:14px 23px;text-decoration:none;font:13px Arial,sans-serif;border-radius:4px}.hero-art{display:flex;justify-content:center;align-items:center}.book-frame{width:245px;height:330px;border:1px solid #d8b879;padding:13px;transform:rotate(4deg);box-shadow:18px 20px 45px #250c1280}
-.book-cover{height:100%;background:linear-gradient(150deg,#f5dfb9,#d5b27c);color:var(--deep);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;border:1px solid #9e7847}.book-cover .ornament{font-size:45px;color:var(--wine);margin-bottom:20px}.book-cover strong{font-size:31px;letter-spacing:2px}.book-cover small{font:9px Arial,sans-serif;letter-spacing:3px;margin-top:15px}
-.stats{background:var(--paper);padding:22px}.stats-inner{max-width:900px;margin:auto;display:flex;justify-content:space-around;text-align:center;flex-wrap:wrap;gap:18px}.stat strong{color:var(--wine);display:block;font-size:20px}.stat span{font:11px Arial,sans-serif;color:var(--muted)}
-.section{max-width:1180px;margin:auto;padding:75px 25px}.section-heading{text-align:center;margin-bottom:38px}.section-heading .eyebrow{color:var(--gold)}.section-heading h2{color:var(--wine);font-size:35px;font-weight:normal;margin:12px 0}.section-heading p{font:14px/1.8 Arial,sans-serif;color:var(--muted)}
-.search-row{max-width:620px;margin:0 auto 30px;display:flex;gap:8px}.search-row input{flex:1;min-width:0;padding:13px;border:1px solid #e0d4c4;background:white;border-radius:4px}.search-row button{background:var(--wine);color:white;border:0;border-radius:4px;padding:0 20px}
-.filters{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-bottom:32px}.filter-btn{padding:9px 16px;background:transparent;border:1px solid #dfd1c0;border-radius:25px;color:#66535a;font:12px Arial,sans-serif}.filter-btn.active,.filter-btn:hover{background:var(--wine);border-color:var(--wine);color:white}
-.story-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:23px}.story-card{background:white;border:1px solid #eee4d8;border-radius:5px;overflow:hidden;transition:transform .2s,box-shadow .2s}.story-card:hover{transform:translateY(-5px);box-shadow:0 12px 25px #46232a12}
-.story-art{height:165px;display:grid;place-items:center;font-size:55px;background:linear-gradient(140deg,#ead5bd,#b87873)}.story-card:nth-child(3n+2) .story-art{background:linear-gradient(140deg,#d6c6ad,#8b626a)}.story-card:nth-child(3n+3) .story-art{background:linear-gradient(140deg,#e7d8b7,#9c8865)}
-.story-info{padding:20px}.story-category{color:var(--burgundy);text-transform:uppercase;font:10px Arial,sans-serif;letter-spacing:1.5px}.story-info h3{font-size:21px;color:var(--deep);font-weight:normal;margin:10px 0}.story-info p{color:var(--muted);font:13px/1.7 Arial,sans-serif}
-.story-meta{border-top:1px solid #f0e9e1;padding-top:13px;display:flex;justify-content:space-between;align-items:center;color:#897b7c;font:11px Arial,sans-serif;gap:8px}.read-btn,.author-link{background:transparent;color:var(--wine);border:0;padding:0;font-weight:bold;text-decoration:none}.author-link{font-weight:normal;text-align:left}
-.empty-state{text-align:center;color:var(--muted);padding:35px;grid-column:1/-1}.languages{background:var(--paper)}.language-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:13px}.language-card{background:var(--cream);padding:22px 8px;text-align:center;border:1px solid #e8ddce;border-radius:5px}.language-card strong{display:block;font-size:22px;color:var(--wine)}.language-card span{display:block;font:12px Arial,sans-serif;margin-top:8px;color:var(--muted)}
-.write-section{background:var(--deep);color:white;padding:65px 25px;text-align:center}.write-section h2{font-size:36px;font-weight:normal;margin:12px 0}.write-section p{font:14px/1.8 Arial,sans-serif;color:#e7cfd0;max-width:560px;margin:0 auto 25px}.write-section .primary-btn{background:#e8c58e;color:var(--deep)!important}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}.about-art{min-height:280px;background:linear-gradient(145deg,#f0dfc6,#d7bda1);display:grid;place-items:center;color:var(--wine);font-size:100px;border:1px solid #d7c1a4}.about h2{font-size:35px;color:var(--wine);font-weight:normal}.about p{color:var(--muted);font:14px/1.9 Arial,sans-serif}
-footer{background:#2d1119;color:white;padding:40px 25px 20px}.footer-inner{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}footer .brand{color:#f1d6a8}footer p,footer a{color:#d2bdc0;font:12px/1.8 Arial,sans-serif}.footer-bottom{max-width:1180px;margin:25px auto 0;padding-top:18px;border-top:1px solid #54313a;font:11px Arial,sans-serif;color:#b99fa5;text-align:center}
-.modal{position:fixed;inset:0;z-index:30;background:#18090dcc;display:none;justify-content:center;align-items:center;padding:18px}.modal.open{display:flex}.modal-content{width:min(600px,100%);max-height:90vh;overflow:auto;background:var(--cream);padding:28px;border-radius:6px;position:relative}.modal-content h2{color:var(--wine);font-weight:normal}.close{position:absolute;right:15px;top:12px;background:transparent;border:0;font-size:25px;color:var(--wine)}
-.form-group{margin:15px 0}.form-group label{display:block;font:12px Arial,sans-serif;margin-bottom:7px;color:var(--wine)}.form-group input,.form-group select,.form-group textarea{width:100%;padding:12px;border:1px solid #ddcdbb;background:white;border-radius:4px}.form-group textarea{min-height:150px;resize:vertical}
-.account-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.account-actions button{font:12px Arial,sans-serif}.secondary-action{background:transparent;border:1px solid var(--wine);color:var(--wine);border-radius:4px;padding:10px 15px}.profile-box{background:white;border:1px solid #eee4d8;padding:22px;border-radius:5px;margin:20px 0}.profile-avatar{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;object-fit:cover;background:var(--paper);color:var(--wine);font-size:30px;border:1px solid #e2d2bd}.profile-story-list{padding-left:20px;line-height:1.9}.notice{font:13px/1.6 Arial,sans-serif;color:var(--muted);margin:12px 0}.status{font:13px Arial,sans-serif;color:var(--wine);margin:10px 0;min-height:18px}
-@media(max-width:800px){.nav-links{display:none;position:absolute;top:76px;left:0;right:0;background:var(--cream);padding:22px;flex-direction:column;align-items:stretch;border-bottom:1px solid #e9dfd1}.nav-links.show{display:flex}.menu-toggle{display:block}.hero-inner{grid-template-columns:1fr;text-align:center;padding:55px 22px}.hero-copy{margin:auto}.hero-actions{justify-content:center}.hero-art{margin:15px 0}.story-grid{grid-template-columns:repeat(2,1fr)}.language-grid{grid-template-columns:repeat(3,1fr)}.about{grid-template-columns:1fr}}
-@media(max-width:520px){.story-grid{grid-template-columns:1fr}.section{padding:55px 18px}.section-heading h2{font-size:29px}.brand-name{font-size:23px}.book-frame{width:205px;height:275px}.stats-inner{gap:22px}.search-row{flex-direction:column}.search-row button{padding:12px}.language-grid{grid-template-columns:repeat(2,1fr)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+header{background:var(--cream);position:sticky;top:0;border-bottom:1px solid #e9dfd1;z-index:10}
+.navbar{max-width:1180px;margin:auto;padding:17px 25px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.brand{color:var(--wine);font-size:26px;font-weight:bold;text-decoration:none}
+.nav-links{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.nav-links a{color:var(--ink);text-decoration:none;font:13px Arial}
+.nav-button,.primary-btn{background:var(--wine);color:white;border:0;border-radius:4px;padding:12px 18px;text-decoration:none;display:inline-block}
+.secondary-action{background:transparent;border:1px solid var(--wine);color:var(--wine);padding:10px;border-radius:4px}
+.hero{background:linear-gradient(120deg,#421720,#70232f,#8b3944);color:white;padding:75px 25px}
+.hero-inner{max-width:1100px;margin:auto}
+.hero h1{font-size:clamp(38px,6vw,65px);font-weight:normal}
+.hero h1 span{color:#e9c990}
+.hero p{font:15px/1.8 Arial;max-width:600px}
+.section{max-width:1100px;margin:auto;padding:65px 25px}
+.section-heading{text-align:center;margin-bottom:30px}
+.section-heading h2{color:var(--wine);font-weight:normal;font-size:34px}
+.section-heading p,.notice{font:13px/1.7 Arial;color:var(--muted)}
+.search-row{display:flex;gap:8px;max-width:600px;margin:20px auto}
+.search-row input{flex:1;padding:12px;border:1px solid #ddcdbb}
+.search-row button{background:var(--wine);color:white;border:0;padding:12px}
+.filters{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:20px}
+.filter-btn{padding:9px 14px;border:1px solid #dfd1c0;background:transparent;border-radius:20px}
+.filter-btn.active{background:var(--wine);color:white}
+.story-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.story-card{background:white;border:1px solid #eee4d8;padding:18px;border-radius:5px}
+.story-card h3{color:var(--deep);font-weight:normal}
+.story-card p{font:13px/1.7 Arial;color:var(--muted)}
+.story-meta{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #eee;padding-top:12px}
+.read-btn,.author-link{border:0;background:transparent;color:var(--wine);font-weight:bold}
+.languages{background:var(--paper)}
+.language-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.language-card{padding:20px;text-align:center;background:white;border:1px solid #e8ddce}
+.write-section{background:var(--deep);color:white;text-align:center;padding:55px 20px}
+.write-section p{font:14px/1.8 Arial}
+.about{line-height:1.8}
+footer{background:#2d1119;color:white;padding:35px;text-align:center}
+.modal{position:fixed;inset:0;background:#18090dcc;display:none;justify-content:center;align-items:center;padding:15px;z-index:30}
+.modal.open{display:flex}
+.modal-content{background:var(--cream);padding:25px;width:min(600px,100%);max-height:90vh;overflow:auto;position:relative;border-radius:6px}
+.modal-content h2{color:var(--wine);font-weight:normal}
+.close{position:absolute;right:12px;top:8px;border:0;background:transparent;font-size:25px}
+.form-group{margin:14px 0}
+.form-group label{display:block;font:12px Arial;color:var(--wine);margin-bottom:6px}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:11px;border:1px solid #ddcdbb;background:white}
+.form-group textarea{min-height:130px}
+.profile-box{background:white;border:1px solid #eee;padding:20px;margin:15px 0}
+.profile-avatar{width:100px;height:100px;border-radius:50%;object-fit:cover;background:var(--paper)}
+.follow-row{display:flex;gap:15px;align-items:center;flex-wrap:wrap}
+.status{font:13px Arial;color:var(--wine);margin:10px 0}
+@media(max-width:750px){.story-grid{grid-template-columns:1fr 1fr}.nav-links{gap:8px}.language-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:500px){.story-grid{grid-template-columns:1fr}.navbar{align-items:flex-start;flex-direction:column}.nav-links{flex-wrap:wrap}}
 </style>
 </head>
 <body>
-<div class="topline"></div>
-<header><div class="navbar">
-<a class="brand" href="#home"><span class="brand-mark">✦</span><span><span class="brand-name">Lipithara</span><span class="brand-tag">Stories Without Borders</span></span></a>
-<button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+<header>
+<div class="navbar">
+<a class="brand" href="#home">✦ Lipithara</a>
 <nav class="nav-links" id="navLinks">
-<a href="#home" onclick="closeMenu()">Home</a><a href="#discover" onclick="closeMenu()">Discover</a><a href="#languages" onclick="closeMenu()">Languages</a><a href="#about" onclick="closeMenu()">About</a>
-<a href="#write" class="nav-button" onclick="closeMenu()">Start Writing</a>
-<span id="signedOutNav" class="account-actions"><button class="secondary-action" onclick="openAuth('login')">Login</button><button class="nav-button" onclick="openAuth('register')">Register</button></span>
-<span id="signedInNav" class="account-actions" hidden><button class="secondary-action" onclick="openMyProfile()">My Profile</button><button class="secondary-action" onclick="logoutUser()">Logout</button></span>
-</nav></div></header>
-<main>
-<section class="hero" id="home"><div class="hero-inner"><div><div class="eyebrow">A world of imagination</div><h1>Every story has a soul.<br><span>Every voice matters.</span></h1><p class="hero-copy">Discover beautiful stories, explore different cultures and share your imagination with readers across languages. Your next favourite story begins here.</p><div class="hero-actions"><a href="#discover" class="primary-btn">Explore Stories →</a><a href="#write" class="secondary-btn">Become a Writer</a></div></div><div class="hero-art"><div class="book-frame"><div class="book-cover"><div class="ornament">✧</div><strong>LIPITHARA</strong><small>THE HOME OF STORIES</small><div class="ornament">❧</div><small>READ · WRITE · INSPIRE</small></div></div></div></div></section>
-<div class="stats"><div class="stats-inner"><div class="stat"><strong>Many Voices</strong><span>One storytelling home</span></div><div class="stat"><strong>Many Languages</strong><span>Stories across cultures</span></div><div class="stat"><strong>Unlimited Ideas</strong><span>Imagination without borders</span></div></div></div>
-<section class="section" id="discover"><div class="section-heading"><div class="eyebrow">Find your next read</div><h2>Discover Stories</h2><p>Explore imagination, mystery, romance and adventures.</p></div>
-<div class="search-row"><input type="search" id="searchInput" placeholder="Search stories or authors..." oninput="renderStories()"><button onclick="renderStories()">Search</button></div>
-<div class="filters"><button class="filter-btn active" onclick="setFilter('All',this)">All Stories</button><button class="filter-btn" onclick="setFilter('Mystery',this)">Mystery</button><button class="filter-btn" onclick="setFilter('Romance',this)">Romance</button><button class="filter-btn" onclick="setFilter('Thriller',this)">Thriller</button><button class="filter-btn" onclick="setFilter('Fantasy',this)">Fantasy</button><button class="filter-btn" onclick="setFilter('Other',this)">Other</button></div>
-<div class="story-grid" id="storyGrid"></div></section>
-<section class="languages" id="languages"><div class="section"><div class="section-heading"><div class="eyebrow">Many languages, one community</div><h2>Stories Have No Language Barriers</h2><p>Celebrate the beauty of storytelling in your favourite language.</p></div><div class="language-grid"><div class="language-card"><strong>ಕ</strong><span>Kannada</span></div><div class="language-card"><strong>A</strong><span>English</span></div><div class="language-card"><strong>अ</strong><span>Hindi</span></div><div class="language-card"><strong>த</strong><span>Tamil</span></div><div class="language-card"><strong>తె</strong><span>Telugu</span></div><div class="language-card"><strong>മ</strong><span>Malayalam</span></div></div></div></section>
-<section class="write-section" id="write"><div class="eyebrow">Your imagination belongs here</div><h2>Have a Story to Tell?</h2><p>Every great writer begins with one idea. Give your imagination a home and share your words with the world.</p><button class="primary-btn" onclick="openWriter()">Write Your Story ✍</button></section>
-<section class="section" id="about"><div class="about"><div class="about-art">✧</div><div><div class="eyebrow">Our little universe</div><h2>Welcome to Lipithara</h2><p>Lipithara is imagined as a home for readers and writers. We believe every language carries stories, emotions, traditions and dreams worth sharing.</p><p>Our vision is to connect storytellers across languages and create a welcoming space where imagination has no borders.</p><a class="primary-btn" href="#discover">Explore the World of Stories</a></div></div></section>
-</main>
-<footer><div class="footer-inner"><div><a class="brand" href="#home"><span class="brand-mark">✦</span><span class="brand-name">Lipithara</span></a><p>Stories Without Borders.<br>A home for every voice.</p></div><div><strong>Explore</strong><p><a href="#discover">Discover Stories</a></p><p><a href="#languages">Languages</a></p><p><a href="#write">Write a Story</a></p></div><div><strong>Our Vision</strong><p><a href="#about">About Lipithara</a></p><p>Read. Write. Inspire.</p></div></div><div class="footer-bottom">© 2026 Lipithara. Stories Without Borders.</div></footer>
+<a href="#home" data-i18n="home">Home</a>
+<a href="#discover" data-i18n="discover">Discover</a>
+<a href="#languages" data-i18n="languages">Languages</a>
+<a href="#about" data-i18n="about">About</a>
+<a href="#write" data-i18n="startWriting">Start Writing</a>
+<span id="signedOutNav">
+<button class="secondary-action" onclick="openAuth('login')">Login</button>
+<button class="nav-button" onclick="openAuth('register')">Register</button>
+</span>
+<span id="signedInNav" hidden>
+<button class="secondary-action" onclick="openMyProfile()">My Profile</button>
+<button class="secondary-action" onclick="openSettings()">Settings</button>
+<button class="secondary-action" onclick="logoutUser()">Logout</button>
+</span>
+</nav>
+</div>
+</header>
 
-<div class="modal" id="authModal" onclick="modalOutside(event,'authModal')"><div class="modal-content"><button class="close" onclick="closeModal('authModal')">×</button><h2 id="authHeading">Create your Lipithara account</h2><p class="notice">One account gives you access to reading and writing.</p>
-<form id="authForm">
-<div class="form-group" id="registerNameGroup"><label for="registerName">Your name</label><input id="registerName" maxlength="60" autocomplete="name" placeholder="Enter your name"></div>
-<div class="form-group"><label for="authEmail">Email address</label><input id="authEmail" type="email" required autocomplete="email" placeholder="you@example.com"></div>
-<div class="form-group"><label for="authPassword">Password</label><input id="authPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters"></div>
-<button class="primary-btn" id="authSubmit" type="submit">Create account</button></form>
-<p class="notice" id="authSwitchText">Already have an account? <button class="read-btn" type="button" onclick="openAuth('login')">Login</button></p><div class="status" id="authStatus" role="status"></div></div></div>
+<section class="hero" id="home">
+<div class="hero-inner">
+<p> A WORLD OF IMAGINATION </p>
+<h1>Every story has a soul.<br><span>Every voice matters.</span></h1>
+<p>Discover beautiful stories, explore different cultures and share your imagination with readers across languages.</p>
+<a href="#discover" class="primary-btn">Explore Stories</a>
+</div>
+</section>
 
-<div class="modal" id="profileModal" onclick="modalOutside(event,'profileModal')"><div class="modal-content"><button class="close" onclick="closeModal('profileModal')">×</button><h2 id="profileHeading">Your Profile</h2>
-<div class="profile-box"><img id="profileAvatar" class="profile-avatar" alt="Profile photo" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2796%27 height=%2796%27 viewBox=%270 0 96 96%27%3E%3Crect width=%2796%27 height=%2796%27 rx=%2748%27 fill=%27%23f5eddf%27/%3E%3Ctext x=%2748%27 y=%2761%27 font-size=%2740%27 text-anchor=%27middle%27 fill=%27%2370232f%27%3E%E2%9C%A6%3C/text%3E%3C/svg%3E"><h3 id="profileName">Profile name</h3><p id="profileBio" class="notice"></p><p id="profileLanguages" class="notice"></p><h3>Published stories</h3><ul id="profileStories" class="profile-story-list"></ul></div>
-<form id="profileForm"><div class="form-group"><label for="profilePhotoInput">Profile photo</label><input id="profilePhotoInput" type="file" accept="image/png,image/jpeg,image/webp"><p class="notice">Choose a JPG, PNG or WEBP image (up to 5 MB). It will be resized before saving.</p></div><div class="form-group"><label for="profileNameInput">Display name</label><input id="profileNameInput" maxlength="60" required></div><div class="form-group"><label for="profileBioInput">About me</label><textarea id="profileBioInput" maxlength="500" placeholder="Tell readers a little about yourself"></textarea></div><div class="form-group"><label for="profileLanguagesInput">Languages</label><input id="profileLanguagesInput" maxlength="120" placeholder="Kannada, English"></div><button class="primary-btn" type="submit">Save profile</button></form><div class="status" id="profileStatus" role="status"></div></div></div>
+<section class="section" id="discover">
+<div class="section-heading">
+<h2>Discover Stories</h2>
+<p>Explore stories from readers and writers around the world.</p>
+</div>
+<div class="search-row">
+<input id="searchInput" placeholder="Search stories or authors..." oninput="renderStories()">
+<button onclick="renderStories()">Search</button>
+</div>
+<div class="filters">
+<button class="filter-btn active" onclick="setFilter('All',this)">All Stories</button>
+<button class="filter-btn" onclick="setFilter('Mystery',this)">Mystery</button>
+<button class="filter-btn" onclick="setFilter('Romance',this)">Romance</button>
+<button class="filter-btn" onclick="setFilter('Thriller',this)">Thriller</button>
+<button class="filter-btn" onclick="setFilter('Fantasy',this)">Fantasy</button>
+<button class="filter-btn" onclick="setFilter('Other',this)">Other</button>
+</div>
+<div class="story-grid" id="storyGrid"></div>
+</section>
 
-<div class="modal" id="writerModal" onclick="modalOutside(event,'writerModal')"><div class="modal-content"><button class="close" onclick="closeModal('writerModal')">×</button><h2>Write Your Story</h2><p class="notice">Your story will be published for the Lipithara community to read.</p>
-<form id="storyForm"><div class="form-group"><label for="storyTitle">Story Title</label><input id="storyTitle" required maxlength="100" placeholder="Give your story a title"></div><div class="form-group"><label for="category">Category</label><select id="category"><option>Mystery</option><option>Romance</option><option>Thriller</option><option>Fantasy</option><option>Other</option></select></div><div class="form-group"><label for="storyLanguage">Language</label><select id="storyLanguage"><option>Kannada</option><option>English</option><option>Hindi</option><option>Tamil</option><option>Telugu</option><option>Malayalam</option></select></div><div class="form-group"><label for="storyContent">Your Story</label><textarea id="storyContent" required maxlength="20000" placeholder="Write your story here..."></textarea></div><button class="primary-btn" type="submit">Publish Story</button></form><div class="status" id="storyStatus" role="status"></div></div></div>
-<div class="modal" id="readModal" onclick="modalOutside(event,'readModal')"><div class="modal-content"><button class="close" onclick="closeModal('readModal')">×</button><div class="story-category" id="readCategory"></div><h2 id="readTitle"></h2><p class="notice" id="readMeta"></p><div id="readContent" style="white-space:pre-wrap;line-height:1.9;font-size:16px"></div></div></div>
+<section class="languages" id="languages">
+<div class="section">
+<div class="section-heading">
+<h2>Stories Have No Language Barriers</h2>
+<p>Choose your preferred app language in Settings.</p>
+</div>
+<div class="language-grid">
+<div class="language-card">ಕನ್ನಡ</div>
+<div class="language-card">English</div>
+<div class="language-card">हिन्दी</div>
+<div class="language-card">தமிழ்</div>
+<div class="language-card">తెలుగు</div>
+<div class="language-card">മലയാളം</div>
+</div>
+</div>
+</section>
 
+<section class="write-section" id="write">
+<h2>Have a Story to Tell?</h2>
+<p>Give your imagination a home. Share your words with the world.</p>
+<button class="primary-btn" onclick="openWriter()">Write Your Story</button>
+</section>
+
+<section class="section about" id="about">
+<h2>Welcome to Lipithara</h2>
+<p>Lipithara is a home for readers and writers. Every language carries stories, emotions, traditions and dreams worth sharing.</p>
+</section>
+
+<footer>© 2026 Lipithara · Stories Without Borders</footer><!-- PART 2: POP-UP WINDOWS -->
+
+<div class="modal" id="authModal">
+  <div class="modal-content">
+    <button class="close" onclick="closeModal('authModal')">×</button>
+    <h2 id="authTitle">Create your Lipithara account</h2>
+    <div class="form-group">
+      <label>Display name</label>
+      <input id="authName" placeholder="Your name">
+    </div>
+    <div class="form-group">
+      <label>Email address</label>
+      <input id="authEmail" type="email" placeholder="Your email">
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input id="authPassword" type="password" placeholder="At least 6 characters">
+    </div>
+    <button class="primary-btn" id="authSubmit" onclick="submitAuth()">Register</button>
+    <p id="authSwitchText">Already have an account?
+      <button class="read-btn" onclick="switchAuth()">Login</button>
+    </p>
+    <p class="status" id="authStatus"></p>
+  </div>
+</div>
+
+<div class="modal" id="profileModal">
+  <div class="modal-content">
+    <button class="close" onclick="closeModal('profileModal')">×</button>
+    <h2>My Profile</h2>
+    <div class="profile-box">
+      <img id="profilePhotoPreview" class="profile-avatar" alt="Profile photo">
+      <div class="form-group">
+        <label>Profile photo</label>
+        <input id="profilePhoto" type="file" accept="image/*">
+      </div>
+      <div class="form-group">
+        <label>Display name</label>
+        <input id="profileName" placeholder="Your display name">
+      </div>
+      <div class="form-group">
+        <label>About me</label>
+        <textarea id="profileBio" placeholder="Tell readers about yourself"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Languages</label>
+        <input id="profileLanguages" placeholder="Kannada, English, Hindi">
+      </div>
+      <button class="primary-btn" onclick="saveProfile()">Save Profile</button>
+      <p class="status" id="profileStatus"></p>
+    </div>
+    <div class="profile-box">
+      <h3>My community</h3>
+      <div class="follow-row">
+        <span id="myFollowers">0 Followers</span>
+        <span id="myFollowing">0 Following</span>
+      </div>
+    </div>
+    <h3>My published stories</h3>
+    <div id="myStories"></div>
+  </div>
+</div>
+
+<div class="modal" id="settingsModal">
+  <div class="modal-content">
+    <button class="close" onclick="closeModal('settingsModal')">×</button>
+    <h2>Settings</h2>
+    <div class="form-group">
+      <label>App language</label>
+      <select id="appLanguage" onchange="changeLanguage(this.value)">
+        <option value="en">English</option>
+        <option value="kn">ಕನ್ನಡ</option>
+        <option value="hi">हिन्दी</option>
+        <option value="ta">தமிழ்</option>
+        <option value="te">తెలుగు</option>
+        <option value="ml">മലയാളം</option>
+      </select>
+    </div>
+    <h3>Privacy</h3>
+    <div class="form-group">
+      <label>
+        <input type="checkbox" id="privateProfile">
+        Make my profile private
+      </label>
+    </div>
+    <p class="notice">A private profile should only be treated as protected after the matching Firestore security rules are configured.</p>
+    <button class="primary-btn" onclick="saveSettings()">Save Settings</button>
+    <p class="status" id="settingsStatus"></p>
+  </div>
+</div>
+
+<div class="modal" id="writerModal">
+  <div class="modal-content">
+    <button class="close" onclick="closeModal('writerModal')">×</button>
+    <h2>Publish a Story</h2>
+    <div class="form-group">
+      <label>Story title</label>
+      <input id="storyTitle" placeholder="Enter your story title">
+    </div>
+    <div class="form-group">
+      <label>Story language</label>
+      <select id="storyLanguage">
+        <option>Kannada</option>
+        <option>English</option>
+        <option>Hindi</option>
+        <option>Tamil</option>
+        <option>Telugu</option>
+        <option>Malayalam</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Category</label>
+      <select id="storyCategory">
+        <option>Mystery</option>
+        <option>Romance</option>
+        <option>Thriller</option>
+        <option>Fantasy</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Your story</label>
+      <textarea id="storyContent" placeholder="Write your story here..."></textarea>
+    </div>
+    <button class="primary-btn" onclick="publishStory()">Publish Story</button>
+    <p class="status" id="storyStatus"></p>
+  </div>
+</div>
+
+<div class="modal" id="readModal">
+  <div class="modal-content">
+    <button class="close" onclick="closeModal('readModal')">×</button>
+    <h2 id="readTitle"></h2>
+    <p id="readAuthor" class="notice"></p>
+    <p id="readStoryLanguage" class="notice"></p>
+    <div id="readContent" style="white-space:pre-wrap;line-height:1.8"></div>
+  </div>
+</div>
+
+<!-- FIREBASE CONNECTION -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
-import { getFirestore, collection, addDoc, getDoc, setDoc, doc, query, orderBy, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+import {
+  getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+  signOut, onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+import {
+  getFirestore, doc, setDoc, getDoc, collection, addDoc,
+  getDocs, query, where, updateDoc, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 
+/* IMPORTANT:
+   Replace the example values below with the Firebase config
+   already used in your current Lipithara index.html.
+   Do not share your API key in chat.
+*/
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
   apiKey: "AIzaSyCEyDf-cB7d_ouovMw_r3YUm_UijL-D9OA",
   authDomain: "lipithara.firebaseapp.com",
   projectId: "lipithara",
   storageBucket: "lipithara.firebasestorage.app",
   messagingSenderId: "1014758749433",
-  appId: "1:1014758749433:web:b5957dc039dcc09637de28",
-  measurementId: "G-GTTCB5YQL4"
+  appId: "1:1014758749433:web:08ad06afcd5c453737de28",
+  measurementId: "G-TSCMW7FFXJ"
 };
+
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-const db = getFirestore(app);
+const db = getFirestore(app);// PART 3: WEBSITE FUNCTIONS
+
 let currentUser = null;
 let currentProfile = null;
-let pendingProfilePhoto = "";
 let currentFilter = "All";
-let storyCache = [];
-const sampleStories = [
-{id:"sample1",title:"The Silent Secret",author:"Lipithara Editors",authorUid:null,category:"Mystery",language:"English",content:"Some secrets remain hidden for years. A forgotten letter, an empty house and a mysterious visitor begin a journey towards the truth. Every clue reveals another question. And sometimes, the truth is closer than we imagine.",symbol:"❧"},
-{id:"sample2",title:"A Letter of Love",author:"Lipithara Editors",authorUid:null,category:"Romance",language:"English",content:"She found a letter between the pages of an old book. It had no address, no signature, only a promise. As she read the words, she discovered a beautiful story of love, patience and hope.",symbol:"♡"},
-{id:"sample3",title:"The Last Footstep",author:"Lipithara Editors",authorUid:null,category:"Thriller",language:"English",content:"The village became silent after midnight. A strange sound came from the forest. One person decided to discover the mystery, unaware of what waited beyond the trees.",symbol:"✦"},
-{id:"sample4",title:"The Dream Garden",author:"Lipithara Editors",authorUid:null,category:"Fantasy",language:"English",content:"Behind an ancient gate was a garden where every flower carried a dream. A young traveller entered the garden and discovered that one forgotten dream could change the world.",symbol:"❀"}
-];
+let authMode = "register";
+let storiesCache = [];
 
-function el(id){return document.getElementById(id)}
-function showStatus(id,message){el(id).textContent=message}
-function friendlyError(error){
- const messages={
-  "auth/email-already-in-use":"This email already has an account. Please log in.",
-  "auth/invalid-email":"Please enter a valid email address.",
-  "auth/weak-password":"Please choose a stronger password with at least 6 characters.",
-  "auth/invalid-credential":"Email or password is incorrect.",
-  "auth/user-not-found":"No account found. Please register first.",
-  "auth/too-many-requests":"Too many attempts. Please wait and try again.",
-  "permission-denied":"Firebase security rules are not ready yet. We need to set them up before publishing."
- };
- return messages[error.code] || error.message || "Something went wrong. Please try again.";
+const translations = {
+  en: {home:"Home",discover:"Discover",languages:"Languages",about:"About",startWriting:"Start Writing"},
+  kn: {home:"ಮುಖಪುಟ",discover:"ಕಥೆಗಳನ್ನು ಅನ್ವೇಷಿಸಿ",languages:"ಭಾಷೆಗಳು",about:"ನಮ್ಮ ಬಗ್ಗೆ",startWriting:"ಬರೆಯಲು ಪ್ರಾರಂಭಿಸಿ"},
+  hi: {home:"होम",discover:"कहानियाँ खोजें",languages:"भाषाएँ",about:"हमारे बारे में",startWriting:"लिखना शुरू करें"},
+  ta: {home:"முகப்பு",discover:"கதைகளைக் கண்டறியுங்கள்",languages:"மொழிகள்",about:"எங்களைப் பற்றி",startWriting:"எழுதத் தொடங்குங்கள்"},
+  te: {home:"హోమ్",discover:"కథలను కనుగొనండి",languages:"భాషలు",about:"మా గురించి",startWriting:"రాయడం ప్రారంభించండి"},
+  ml: {home:"ഹോം",discover:"കഥകൾ കണ്ടെത്തുക",languages:"ഭാഷകൾ",about:"ഞങ്ങളെക്കുറിച്ച്",startWriting:"എഴുതാൻ തുടങ്ങുക"}
+};
+
+function applyLanguage(lang) {
+  const words = translations[lang] || translations.en;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.dataset.i18n;
+    if (words[key]) el.textContent = words[key];
+  });
+  document.documentElement.lang = lang;
+  localStorage.setItem("lipitharaLanguage", lang);
 }
-window.toggleMenu=()=>el("navLinks").classList.toggle("show");
-window.closeMenu=()=>el("navLinks").classList.remove("show");
-window.closeModal=id=>el(id).classList.remove("open");
-window.modalOutside=(event,id)=>{if(event.target.id===id)window.closeModal(id)};
-window.openAuth=mode=>{
- el("authForm").dataset.mode=mode;
- el("authHeading").textContent=mode==="register"?"Create your Lipithara account":"Login to Lipithara";
- el("registerNameGroup").style.display=mode==="register"?"block":"none";
- el("authSubmit").textContent=mode==="register"?"Create account":"Login";
- el("authSwitchText").innerHTML=mode==="register"?'Already have an account? <button class="read-btn" type="button" id="switchAuth">Login</button>':'New to Lipithara? <button class="read-btn" type="button" id="switchAuth">Create an account</button>';
- el("switchAuth").onclick=()=>window.openAuth(mode==="register"?"login":"register");
- showStatus("authStatus","");
- el("authModal").classList.add("open");
-};
-window.openWriter=()=>{
- if(!currentUser){window.openAuth("login");showStatus("authStatus","Please log in to publish a story.");return}
- showStatus("storyStatus","");
- el("writerModal").classList.add("open");
-};
-window.logoutUser=async()=>{try{await signOut(auth)}catch(e){alert(friendlyError(e))}};
-window.openMyProfile=()=>{if(currentUser)openProfile(currentUser.uid,true)};
-window.openPublicProfile=uid=>openProfile(uid,false);
 
-el("authForm").addEventListener("submit",async event=>{
- event.preventDefault();
- const mode=el("authForm").dataset.mode;
- const email=el("authEmail").value.trim();
- const password=el("authPassword").value;
- const name=el("registerName").value.trim();
- showStatus("authStatus","Please wait...");
- try{
-  if(mode==="register"){
-   if(!name){showStatus("authStatus","Please enter your name.");return}
-   const result=await createUserWithEmailAndPassword(auth,email,password);
-   await updateProfile(result.user,{displayName:name});
-   await setDoc(doc(db,"users",result.user.uid),{displayName:name,bio:"",languages:"",createdAt:serverTimestamp()});
-   showStatus("authStatus","Your account has been created!");
-  }else{
-   await signInWithEmailAndPassword(auth,email,password);
-   showStatus("authStatus","Login successful!");
+window.changeLanguage = async function(lang) {
+  applyLanguage(lang);
+  if (currentUser) {
+    await setDoc(doc(db,"users",currentUser.uid), {appLanguage:lang}, {merge:true});
   }
-  el("authForm").reset();
-  setTimeout(()=>window.closeModal("authModal"),500);
- }catch(error){showStatus("authStatus",friendlyError(error))}
-});
-
-onAuthStateChanged(auth,async user=>{
- currentUser=user;
- el("signedOutNav").hidden=!!user;
- el("signedInNav").hidden=!user;
- if(user){
-  try{
-   const snap=await getDoc(doc(db,"users",user.uid));
-   if(snap.exists())currentProfile=snap.data();
-   else{
-    currentProfile={displayName:user.displayName||"Lipithara User",bio:"",languages:""};
-    await setDoc(doc(db,"users",user.uid),{...currentProfile,createdAt:serverTimestamp()});
-   }
-  }catch(error){console.error("Profile load:",error)}
- }else{currentProfile=null}
-});
-
-onSnapshot(query(collection(db,"stories"),orderBy("createdAt","desc")),snapshot=>{
- storyCache=snapshot.docs.map(item=>({id:item.id,...item.data()}));
- renderStories();
-},error=>{
- console.error("Stories load:",error);
- showStatus("storyStatus","Could not load community stories. Check Firestore security rules.");
-});
-
-function allStories(){return [...storyCache,...sampleStories]}
-function renderStories(){
- const grid=el("storyGrid");if(!grid)return;
- const search=el("searchInput").value.toLowerCase().trim();
- const stories=allStories().filter(story=>{
-  const matchesCategory=currentFilter==="All"||story.category===currentFilter;
-  const matchesSearch=(story.title+" "+story.author+" "+story.language).toLowerCase().includes(search);
-  return matchesCategory&&matchesSearch;
- });
- grid.innerHTML="";
- if(!stories.length){grid.innerHTML='<div class="empty-state">No stories found. Try another search!</div>';return}
- stories.forEach(story=>{
-  const card=document.createElement("article");card.className="story-card";
-  const art=document.createElement("div");art.className="story-art";art.textContent=story.symbol||"✧";
-  const info=document.createElement("div");info.className="story-info";
-  const category=document.createElement("div");category.className="story-category";category.textContent=(story.category||"Other")+" · "+(story.language||"");
-  const title=document.createElement("h3");title.textContent=story.title||"Untitled";
-  const description=document.createElement("p");description.textContent=(story.content||"").slice(0,110)+((story.content||"").length>110?"...":"");
-  const meta=document.createElement("div");meta.className="story-meta";
-  const author=document.createElement("button");author.className="author-link";author.textContent="By "+(story.author||"Unknown writer");
-  if(story.authorUid){author.onclick=()=>window.openPublicProfile(story.authorUid)}else{author.disabled=true}
-  const read=document.createElement("button");read.className="read-btn";read.textContent="Read →";read.onclick=()=>openRead(story.id);
-  meta.append(author,read);info.append(category,title,description,meta);card.append(art,info);grid.appendChild(card);
- });
-}
-window.renderStories=renderStories;
-window.setFilter=(category,button)=>{
- currentFilter=category;document.querySelectorAll(".filter-btn").forEach(btn=>btn.classList.remove("active"));button.classList.add("active");renderStories();
 };
-function openRead(id){
- const story=allStories().find(item=>item.id===id);if(!story)return;
- el("readCategory").textContent=(story.category||"")+" · "+(story.language||"");
- el("readTitle").textContent=story.title;el("readMeta").textContent="Written by "+(story.author||"Unknown writer");
- el("readContent").textContent=story.content;el("readModal").classList.add("open");
-}
-el("storyForm").addEventListener("submit",async event=>{
- event.preventDefault();
- if(!currentUser){showStatus("storyStatus","Please log in first.");return}
- const title=el("storyTitle").value.trim(),content=el("storyContent").value.trim();
- if(!title||!content){showStatus("storyStatus","Please enter a title and your story.");return}
- const author=(currentProfile&&currentProfile.displayName)||currentUser.displayName||"Lipithara Writer";
- showStatus("storyStatus","Publishing your story...");
- try{
-  await addDoc(collection(db,"stories"),{title,content,category:el("category").value,language:el("storyLanguage").value,author,authorUid:currentUser.uid,symbol:"✧",createdAt:serverTimestamp()});
-  el("storyForm").reset();window.closeModal("writerModal");el("searchInput").value="";currentFilter="All";
-  document.querySelectorAll(".filter-btn").forEach(btn=>btn.classList.toggle("active",btn.textContent==="All Stories"));
-  el("discover").scrollIntoView();alert("Your story is now published on Lipithara!");
- }catch(error){showStatus("storyStatus",friendlyError(error))}
-});
-async function openProfile(uid,isOwn){
- window.closeModal("profileModal");
- try{
-  const snap=await getDoc(doc(db,"users",uid));
-  if(!snap.exists()){alert("This profile is not available.");return}
-  const profile=snap.data();
-  el("profileHeading").textContent=isOwn?"My Profile":"Writer Profile";
-  el("profileName").textContent=profile.displayName||"Lipithara User";
-  pendingProfilePhoto=profile.photoData||"";
-  el("profileAvatar").src=pendingProfilePhoto||el("profileAvatar").getAttribute("src");
-  el("profilePhotoInput").value="";
-  el("profileBio").textContent=profile.bio||"No bio added yet.";
-  el("profileLanguages").textContent="Languages: "+(profile.languages||"Not added");
-  const mine=storyCache.filter(story=>story.authorUid===uid);
-  el("profileStories").innerHTML="";
-  if(!mine.length){el("profileStories").innerHTML="<li>No published stories yet.</li>"}
-  mine.forEach(story=>{const li=document.createElement("li");li.textContent=story.title;el("profileStories").appendChild(li)});
-  el("profileForm").style.display=isOwn?"block":"none";
-  el("profileNameInput").value=profile.displayName||"";
-  el("profileBioInput").value=profile.bio||"";
-  el("profileLanguagesInput").value=profile.languages||"";
-  showStatus("profileStatus","");
-  el("profileModal").classList.add("open");
- }catch(error){alert(friendlyError(error))}
-}
 
-el("profilePhotoInput").addEventListener("change",event=>{
- const file=event.target.files&&event.target.files[0];
- if(!file)return;
- if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
-  showStatus("profileStatus","Please choose a JPG, PNG or WEBP image.");event.target.value="";return;
- }
- if(file.size>5*1024*1024){
-  showStatus("profileStatus","Please choose an image smaller than 5 MB.");event.target.value="";return;
- }
- const reader=new FileReader();
- reader.onload=()=>{
-  const image=new Image();
-  image.onload=()=>{
-   const canvas=document.createElement("canvas"),size=256;
-   canvas.width=size;canvas.height=size;
-   const ctx=canvas.getContext("2d");
-   const scale=Math.max(size/image.width,size/image.height);
-   const width=image.width*scale,height=image.height*scale;
-   ctx.drawImage(image,(size-width)/2,(size-height)/2,width,height);
-   pendingProfilePhoto=canvas.toDataURL("image/jpeg",0.68);
-   el("profileAvatar").src=pendingProfilePhoto;
-   showStatus("profileStatus","Photo selected. Click Save profile to keep it.");
-  };
-  image.onerror=()=>showStatus("profileStatus","This image could not be opened. Please choose another.");
-  image.src=reader.result;
- };
- reader.onerror=()=>showStatus("profileStatus","Could not read this image. Please try again.");
- reader.readAsDataURL(file);
+function showModal(id) {
+  document.getElementById(id).classList.add("open");
+}
+window.closeModal = function(id) {
+  document.getElementById(id).classList.remove("open");
+};
+
+window.openAuth = function(mode) {
+  authMode = mode;
+  document.getElementById("authTitle").textContent =
+    mode === "register" ? "Create your Lipithara account" : "Login to Lipithara";
+  document.getElementById("authSubmit").textContent =
+    mode === "register" ? "Register" : "Login";
+  document.getElementById("authName").style.display =
+    mode === "register" ? "block" : "none";
+  document.getElementById("authStatus").textContent = "";
+  showModal("authModal");
+};
+
+window.switchAuth = function() {
+  openAuth(authMode === "register" ? "login" : "register");
+};
+
+window.submitAuth = async function() {
+  const name = document.getElementById("authName").value.trim();
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+  const status = document.getElementById("authStatus");
+  status.textContent = "Please wait...";
+
+  try {
+    if (authMode === "register") {
+      if (!name) throw new Error("Please enter your display name.");
+      const result = await createUserWithEmailAndPassword(auth,email,password);
+      await setDoc(doc(db,"users",result.user.uid), {
+        displayName:name,
+        email:email,
+        bio:"",
+        languages:"",
+        photoData:"",
+        appLanguage:"en",
+        privateProfile:false,
+        createdAt:serverTimestamp()
+      });
+    } else {
+      await signInWithEmailAndPassword(auth,email,password);
+    }
+    closeModal("authModal");
+  } catch(error) {
+    status.textContent = error.message;
+  }
+};
+
+onAuthStateChanged(auth, async user => {
+  currentUser = user;
+  document.getElementById("signedOutNav").hidden = !!user;
+  document.getElementById("signedInNav").hidden = !user;
+
+  if (user) {
+    const snap = await getDoc(doc(db,"users",user.uid));
+    currentProfile = snap.exists() ? snap.data() : {};
+    const lang = currentProfile.appLanguage || "en";
+    document.getElementById("appLanguage").value = lang;
+    applyLanguage(lang);
+  } else {
+    currentProfile = null;
+    applyLanguage(localStorage.getItem("lipitharaLanguage") || "en");
+  }
+  await renderStories();
 });
 
-el("profileForm").addEventListener("submit",async event=>{
- event.preventDefault();if(!currentUser)return;
- const displayName=el("profileNameInput").value.trim();
- if(!displayName){showStatus("profileStatus","Please enter your display name.");return}
- const updated={displayName,bio:el("profileBioInput").value.trim(),languages:el("profileLanguagesInput").value.trim(),photoData:pendingProfilePhoto};
- try{
-  await setDoc(doc(db,"users",currentUser.uid),updated,{merge:true});
-  await updateProfile(currentUser,{displayName});
-  currentProfile=updated;
-  showStatus("profileStatus","Profile saved successfully.");
- }catch(error){showStatus("profileStatus",friendlyError(error))}
+window.logoutUser = async function() {
+  await signOut(auth);
+};
+
+window.setFilter = function(category,button) {
+  currentFilter = category;
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  button.classList.add("active");
+  renderStories();
+};
+
+window.renderStories = async function() {
+  const grid = document.getElementById("storyGrid");
+  const search = (document.getElementById("searchInput").value || "").toLowerCase();
+  grid.innerHTML = "<p>Loading stories...</p>";
+
+  try {
+    const snap = await getDocs(collection(db,"stories"));
+    storiesCache = snap.docs.map(d => ({id:d.id,...d.data()}));
+    const visible = storiesCache.filter(s => {
+      const matchesCategory = currentFilter === "All" || s.category === currentFilter;
+      const matchesSearch =
+        (s.title || "").toLowerCase().includes(search) ||
+        (s.authorName || "").toLowerCase().includes(search);
+      return matchesCategory && matchesSearch;
+    });
+
+    grid.innerHTML = "";
+    if (!visible.length) {
+      grid.innerHTML = "<p>No stories found. Be the first to publish a story!</p>";
+      return;
+    }
+
+    visible.forEach(s => {
+      const card = document.createElement("article");
+      card.className = "story-card";
+
+      const title = document.createElement("h3");
+      title.textContent = s.title || "Untitled";
+
+      const description = document.createElement("p");
+      description.textContent = (s.content || "").slice(0,150) + "...";
+
+      const author = document.createElement("p");
+      author.textContent = "By " + (s.authorName || "Writer");
+
+      const language = document.createElement("p");
+      language.textContent = s.language || "";
+
+      const read = document.createElement("button");
+      read.className = "read-btn";
+      read.textContent = "Read story";
+      read.onclick = () => openStory(s.id);
+
+      card.append(title,description,author,language,read);
+      grid.appendChild(card);
+    });
+  } catch(error) {
+    grid.innerHTML = "<p>Could not load stories. Check your Firebase setup.</p>";
+    console.error(error);
+  }
+};
+
+window.openStory = function(id) {
+  const s = storiesCache.find(item => item.id === id);
+  if (!s) return;
+  document.getElementById("readTitle").textContent = s.title || "";
+  document.getElementById("readAuthor").textContent = "By " + (s.authorName || "Writer");
+  document.getElementById("readStoryLanguage").textContent = s.language || "";
+  document.getElementById("readContent").textContent = s.content || "";
+  showModal("readModal");
+};
+
+window.openWriter = function() {
+  if (!currentUser) {
+    openAuth("login");
+    return;
+  }
+  showModal("writerModal");
+};
+
+window.publishStory = async function() {
+  const status = document.getElementById("storyStatus");
+  if (!currentUser) return;
+  const title = document.getElementById("storyTitle").value.trim();
+  const content = document.getElementById("storyContent").value.trim();
+
+  if (!title || !content) {
+    status.textContent = "Please enter a title and story.";
+    return;
+  }
+
+  status.textContent = "Publishing...";
+  try {
+    await addDoc(collection(db,"stories"), {
+      title,
+      content,
+      language:document.getElementById("storyLanguage").value,
+      category:document.getElementById("storyCategory").value,
+      authorUid:currentUser.uid,
+      authorName:currentProfile?.displayName || currentUser.email,
+      createdAt:serverTimestamp()
+    });
+    document.getElementById("storyTitle").value = "";
+    document.getElementById("storyContent").value = "";
+    status.textContent = "Your story has been published!";
+    await renderStories();
+  } catch(error) {
+    status.textContent = error.message;
+  }
+};
+
+window.openMyProfile = async function() {
+  if (!currentUser) return;
+  const snap = await getDoc(doc(db,"users",currentUser.uid));
+  currentProfile = snap.exists() ? snap.data() : {};
+
+  document.getElementById("profileName").value = currentProfile.displayName || "";
+  document.getElementById("profileBio").value = currentProfile.bio || "";
+  document.getElementById("profileLanguages").value = currentProfile.languages || "";
+  document.getElementById("profilePhotoPreview").src =
+    currentProfile.photoData || "https://placehold.co/100x100?text=Photo";
+
+  const myStories = storiesCache.filter(s => s.authorUid === currentUser.uid);
+  document.getElementById("myStories").innerHTML =
+    myStories.map(s => `<p>${escapeHTML(s.title || "Untitled")}</p>`).join("") ||
+    "<p>You have not published any stories yet.</p>";
+
+  await loadFollowCounts(currentUser.uid);
+  showModal("profileModal");
+};
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+window.saveProfile = async function() {
+  const status = document.getElementById("profileStatus");
+  let photoData = currentProfile?.photoData || "";
+  const file = document.getElementById("profilePhoto").files[0];
+
+  try {
+    if (file) {
+      if (file.size > 5 * 1024 * 1024) {
+        throw new Error("Choose a photo smaller than 5 MB.");
+      }
+      photoData = await new Promise((resolve,reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    const updated = {
+      displayName:document.getElementById("profileName").value.trim(),
+      bio:document.getElementById("profileBio").value.trim(),
+      languages:document.getElementById("profileLanguages").value.trim(),
+      photoData
+    };
+
+    await setDoc(doc(db,"users",currentUser.uid),updated,{merge:true});
+    currentProfile = {...currentProfile,...updated};
+    document.getElementById("profilePhotoPreview").src = photoData ||
+      "https://placehold.co/100x100?text=Photo";
+    status.textContent = "Profile saved.";
+  } catch(error) {
+    status.textContent = error.message;
+  }
+};
+
+window.openSettings = function() {
+  if (!currentUser) return;
+  document.getElementById("appLanguage").value = currentProfile?.appLanguage || "en";
+  document.getElementById("privateProfile").checked =
+    currentProfile?.privateProfile === true;
+  showModal("settingsModal");
+};
+
+window.saveSettings = async function() {
+  const status = document.getElementById("settingsStatus");
+  try {
+    const lang = document.getElementById("appLanguage").value;
+    const isPrivate = document.getElementById("privateProfile").checked;
+    await setDoc(doc(db,"users",currentUser.uid),{
+      appLanguage:lang,
+      privateProfile:isPrivate
+    },{merge:true});
+    currentProfile = {...currentProfile,appLanguage:lang,privateProfile:isPrivate};
+    applyLanguage(lang);
+    status.textContent = "Settings saved.";
+  } catch(error) {
+    status.textContent = error.message;
+  }
+};
+
+async function loadFollowCounts(uid) {
+  const followers = await getDocs(query(collection(db,"follows"),where("followingUid","==",uid)));
+  const following = await getDocs(query(collection(db,"follows"),where("followerUid","==",uid)));
+  document.getElementById("myFollowers").textContent = followers.size + " Followers";
+  document.getElementById("myFollowing").textContent = following.size + " Following";
+}
+
+window.followUser = async function(targetUid) {
+  if (!currentUser) {
+    openAuth("login");
+    return;
+  }
+  if (targetUid === currentUser.uid) return;
+
+  const followId = currentUser.uid + "_" + targetUid;
+  const followRef = doc(db,"follows",followId);
+  const existing = await getDoc(followRef);
+
+  if (existing.exists()) {
+    await import("https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js")
+      .then(({deleteDoc}) => deleteDoc(followRef));
+  } else {
+    await setDoc(followRef,{
+      followerUid:currentUser.uid,
+      followingUid:targetUid,
+      createdAt:serverTimestamp()
+    });
+  }
+};
+
+document.getElementById("profilePhoto").addEventListener("change",event => {
+  const file = event.target.files[0];
+  if (file) {
+    document.getElementById("profilePhotoPreview").src = URL.createObjectURL(file);
+  }
 });
+
+applyLanguage(localStorage.getItem("lipitharaLanguage") || "en");
 </script>
+
 </body>
 </html>
